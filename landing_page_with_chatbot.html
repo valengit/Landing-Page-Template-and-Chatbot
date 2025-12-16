@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page & Chatbot Psikolog AI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate-50 */
+        }
+        /* CHATBOT: Custom scrollbar (diambil dari index.html) */
+        #chat-window::-webkit-scrollbar {
+            width: 8px;
+        }
+        #chat-window::-webkit-scrollbar-thumb {
+            background-color: #99f6e4; /* Teal-200 */
+            border-radius: 4px;
+        }
+        #chat-window::-webkit-scrollbar-track {
+            background-color: #f0fdfa;
+        }
+        /* CHATBOT: Transisi dan ukuran default */
+        #chatbot-modal {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            transform: translateY(100vh); /* Start hidden below viewport */
+            opacity: 0;
+            z-index: 50; /* Ensure it floats above page content */
+        }
+        #chatbot-modal.open {
+            transform: translateY(0); /* Move into viewport */
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold text-teal-600">MindSupport</h1>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#layanan" class="text-gray-600 hover:text-teal-600 transition">Layanan</a>
+                <a href="#misi" class="text-gray-600 hover:text-teal-600 transition">Misi Kami</a>
+                <a href="#" class="text-gray-600 hover:text-teal-600 transition">Hubungi</a>
+            </div>
+            <button id="open-chat-desktop" class="md:hidden bg-teal-600 text-white px-3 py-1 rounded-full text-sm hover:bg-teal-700 transition" onclick="toggleChat(true)">
+                Chat AI
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="bg-teal-50 py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+            <div class="order-2 md:order-1">
+                <span class="text-teal-600 text-sm font-semibold uppercase tracking-widest">Dukungan Kesehatan Mental</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mt-3">
+                    Temukan Ketenangan. Kami Siap Mendengarkan.
+                </h2>
+                <p class="mt-4 text-gray-600 text-lg">
+                    Dapatkan dukungan empatik 24/7 dari psikolog AI kami yang terpersonalisasi. Anonim, aman, dan tanpa penghakiman.
+                </p>
+                <button 
+                    onclick="toggleChat(true)"
+                    class="mt-8 bg-teal-600 text-white text-lg font-semibold px-8 py-3 rounded-full shadow-lg hover:bg-teal-700 transition transform hover:scale-105"
+                >
+                    Mulai Konsultasi (Gratis)
+                </button>
+                <p class="mt-2 text-xs text-gray-500">Layanan didukung oleh Gemini API.</p>
+            </div>
+            <div class="order-1 md:order-2">
+                <!-- Placeholder Image for Health/Mindfulness -->
+                <img src="https://placehold.co/600x400/2dd4bf/ffffff?text=Mind+Peace" alt="Visualisasi Ketenangan Pikiran" class="rounded-xl shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SERVICES/FEATURES SECTION -->
+    <section id="layanan" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-900">Mengapa Memilih Dukungan AI Kami?</h2>
+            <p class="mt-3 text-lg text-gray-600">Kami dirancang untuk memberikan dukungan emosional yang Anda butuhkan, kapan pun.</p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <!-- Feature 1 -->
+                <div class="p-6 border border-gray-100 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="text-4xl text-teal-600 mb-4">🧘</div>
+                    <h3 class="text-xl font-semibold">Empati Terpersonalisasi</h3>
+                    <p class="mt-2 text-gray-500">Dukungan AI yang tenang dan fokus memvalidasi perasaan Anda, bukan hanya memberikan jawaban umum.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="p-6 border border-gray-100 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="text-4xl text-teal-600 mb-4">🔒</div>
+                    <h3 class="text-xl font-semibold">Anonimitas Penuh</h3>
+                    <p class="mt-2 text-gray-500">Berbagi beban pikiran Anda tanpa rasa khawatir. Kami menjaga privasi setiap sesi.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="p-6 border border-gray-100 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="text-4xl text-teal-600 mb-4">⏰</div>
+                    <h3 class="text-xl font-semibold">Akses 24/7</h3>
+                    <p class="mt-2 text-gray-500">Dukungan tersedia secara instan, siang atau malam, kapan pun Anda merasa membutuhkan. </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MISSION SECTION -->
+    <section id="misi" class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-teal-700">Misi Kami</h2>
+            <p class="mt-4 text-xl text-gray-700 italic">
+                "Memberikan akses yang mudah dan segera ke dukungan emosional yang berkualitas tinggi, menggunakan teknologi AI terdepan untuk meningkatkan kesejahteraan global."
+            </p>
+            <div class="mt-8">
+                <a href="#layanan" class="text-teal-600 font-semibold hover:text-teal-800 transition border-b border-teal-600 pb-1">Pelajari Lebih Lanjut tentang AI Kami →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 MindSupport. Semua Hak Cipta Dilindungi. | **Disclaimer:** Layanan ini disediakan oleh AI dan bukan pengganti saran dari profesional kesehatan mental berlisensi.</p>
+        </div>
+    </footer>
+
+
+    <!-- ============================================== -->
+    <!-- CHATBOT UI & LOGIC (FIXED/FLOATING) -->
+    <!-- ============================================== -->
+
+    <!-- FLOATING CHAT BUTTON (Trigger) -->
+    <button 
+        id="chat-toggle-button"
+        class="fixed bottom-6 right-6 z-50 p-4 bg-teal-600 text-white rounded-full shadow-2xl hover:bg-teal-700 transition transform hover:scale-110"
+        onclick="toggleChat()"
+    >
+        <!-- Icon: Chat Bubble (using SVG for simplicity) -->
+        <svg id="open-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: block;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+    </button>
+    
+
+    <!-- CHATBOT CONTAINER (Modal/Window) -->
+    <div id="chatbot-modal" class="fixed bottom-6 right-6 w-full max-w-sm bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col h-[70vh] md:h-[60vh]">
+        
+        <!-- Header -->
+        <header class="p-4 bg-teal-600 text-white shadow-md flex items-center justify-between">
+            <div>
+                <h1 class="text-xl font-bold">Psikolog AI Anda</h1>
+                <p class="text-sm opacity-80">Siap mendengarkan dan mendukung.</p>
+            </div>
+            <button class="text-white hover:text-teal-200 transition" onclick="toggleChat(false)">
+                <!-- Close Button -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Chat Window / History -->
+        <div id="chat-window" class="flex-grow p-4 space-y-4 overflow-y-auto bg-teal-50">
+            <!-- Initial Greeting Message -->
+            <div class="flex justify-start">
+                <div class="bg-teal-100 text-gray-800 p-3 rounded-xl rounded-tl-none max-w-xs shadow-md">
+                    <p class="font-semibold text-teal-700">Psikolog AI</p>
+                    <p>Halo, selamat datang. Saya di sini untuk mendengarkan tanpa menghakimi. Ceritakan apa yang ada di pikiran Anda hari ini.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-4 border-t border-gray-200 bg-gray-50">
+            <div class="flex space-x-3">
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Ketik pesan Anda di sini..."
+                    class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-150"
+                    autocomplete="off"
+                />
+                <button
+                    id="send-button"
+                    class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition duration-150 disabled:bg-gray-400"
+                    onclick="sendMessage()"
+                >
+                    Kirim
+                </button>
+            </div>
+             <p id="error-message" class="text-red-500 text-xs mt-1 hidden">Terjadi kesalahan. Coba lagi.</p>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- JAVASCRIPT LOGIC (dari index.html sebelumnya) -->
+    <!-- ============================================== -->
+    <script>
+        // --- CHATBOT UI TOGGLE LOGIC ---
+        const chatbotModal = document.getElementById('chatbot-modal');
+        const chatToggleButton = document.getElementById('chat-toggle-button');
+        const openIcon = document.getElementById('open-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        function toggleChat(forceOpen) {
+            const isOpen = chatbotModal.classList.contains('open');
+
+            if (forceOpen === true || !isOpen) {
+                // OPEN CHAT
+                chatbotModal.classList.add('open');
+                openIcon.style.display = 'none';
+                closeIcon.style.display = 'block';
+                // Focus input when opened
+                setTimeout(() => userInput.focus(), 300);
+            } else if (forceOpen === false || isOpen) {
+                // CLOSE CHAT
+                chatbotModal.classList.remove('open');
+                openIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            }
+        }
+
+
+        // --- GEMINI API CONFIGURATION (Diambil dari index.html) ---
+        const MODEL_NAME = "gemini-2.5-flash-preview-09-2025";
+        const apiKey = ""; // IMPORTANT: Get your key and insert it here for real deployment.
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
+        
+        // --- SYSTEM INSTRUCTION: Defining the Psychologist Persona ---
+        const systemPrompt = "Anda adalah seorang psikolog profesional yang tenang, empatik, dan suportif. Tanggapi pertanyaan pengguna dengan memberikan refleksi yang mendalam, saran yang praktis, dan bahasa yang menenangkan. Jaga agar tanggapan Anda tetap singkat (maksimal 3-4 kalimat), fokus, dan bertujuan untuk memvalidasi perasaan pengguna sambil menawarkan langkah kecil ke depan.";
+
+        // --- CHAT STATE ---
+        let chatHistory = [
+            { role: "user", parts: [{ text: "Halo, saya sedang merasa cemas." }] },
+            { role: "model", parts: [{ text: "Terima kasih sudah berbagi. Saya di sini untuk mendukung Anda. Apa yang paling memberatkan pikiran Anda saat ini?" }] }
+        ];
+
+        // --- UI ELEMENTS ---
+        const chatWindow = document.getElementById('chat-window');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const errorMessage = document.getElementById('error-message');
+        
+        // Enable sending message on Enter key press
+        userInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && !sendButton.disabled) {
+                sendMessage();
+            }
+        });
+
+        // --- UI HELPERS ---
+        function setUIState(isLoading) {
+            sendButton.disabled = isLoading;
+            userInput.disabled = isLoading;
+            userInput.placeholder = isLoading ? "AI sedang berpikir..." : "Ketik pesan Anda di sini...";
+            errorMessage.classList.add('hidden');
+        }
+
+        function displayMessage(text, role) {
+            const isUser = role === 'user';
+            const messageClass = isUser ? 'justify-end' : 'justify-start';
+            const bubbleBg = isUser ? 'bg-teal-500 text-white' : 'bg-teal-100 text-gray-800';
+            const senderName = isUser ? 'Anda' : 'Psikolog AI';
+            const bubbleShape = isUser ? 'rounded-xl rounded-br-none' : 'rounded-xl rounded-tl-none';
+            const nameColor = isUser ? 'text-teal-200' : 'text-teal-700';
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${messageClass}`;
+            messageDiv.innerHTML = `
+                <div class="${bubbleBg} p-3 ${bubbleShape} max-w-xs shadow-md">
+                    <p class="font-semibold text-sm ${nameColor} mb-1">${senderName}</p>
+                    <p>${text.replace(/\n/g, '<br>')}</p>
+                </div>
+            `;
+            chatWindow.appendChild(messageDiv);
+            
+            // Auto-scroll to the bottom
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function addLoadingIndicator() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'loading-indicator';
+            loadingDiv.className = 'flex justify-start';
+            loadingDiv.innerHTML = `
+                <div class="bg-teal-100 p-3 rounded-xl rounded-tl-none max-w-xs shadow-md">
+                    <p class="font-semibold text-teal-700">Psikolog AI</p>
+                    <div class="flex space-x-1 mt-1">
+                        <div class="w-2 h-2 bg-teal-600 rounded-full animate-bounce"></div>
+                        <div class="w-2 h-2 bg-teal-600 rounded-full animate-bounce delay-75"></div>
+                        <div class="w-2 h-2 bg-teal-600 rounded-full animate-bounce delay-150"></div>
+                    </div>
+                </div>
+            `;
+            chatWindow.appendChild(loadingDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function removeLoadingIndicator() {
+            const indicator = document.getElementById('loading-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // --- API & CORE LOGIC ---
+
+        /**
+         * Performs API call with Exponential Backoff for stability.
+         */
+        async function fetchWithBackoff(url, payload, maxRetries = 5) {
+            let attempt = 0;
+            while (attempt < maxRetries) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        return response.json();
+                    } else if (response.status === 429 || response.status >= 500) {
+                        // Rate limit (429) or Server error (5xx) -> Retry
+                        throw new Error(`Server responded with status: ${response.status}`);
+                    } else {
+                        // Other client errors (4xx) -> Fail immediately
+                        throw new Error(`Non-retriable error: ${response.status}`);
+                    }
+                } catch (error) {
+                    attempt++;
+                    if (attempt >= maxRetries) {
+                        console.error('API Max retries reached:', error);
+                        throw new Error('Gagal terhubung ke AI setelah beberapa kali percobaan.');
+                    }
+                    // Calculate wait time: 2^attempt * 1000 ms (1s, 2s, 4s, 8s, ...)
+                    const delay = Math.pow(2, attempt) * 1000;
+                    console.warn(`Retrying in ${delay / 1000}s... (Attempt ${attempt})`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        async function getAiResponse(latestUserMessage) {
+            // Add user message to the history for context
+            chatHistory.push({ role: "user", parts: [{ text: latestUserMessage }] });
+
+            const payload = {
+                contents: chatHistory,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const result = await fetchWithBackoff(apiUrl, payload);
+                
+                const candidate = result.candidates?.[0];
+                const aiText = candidate?.content?.parts?.[0]?.text;
+
+                if (aiText) {
+                    // Add the AI response to the history
+                    chatHistory.push({ role: "model", parts: [{ text: aiText }] });
+                    return aiText;
+                } else {
+                    // Rollback history if AI response is empty
+                    chatHistory.pop(); 
+                    throw new Error('Respons AI kosong atau tidak valid.');
+                }
+            } catch (error) {
+                // Rollback history if API call fails
+                chatHistory.pop(); 
+                throw error;
+            }
+        }
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // 1. Setup UI
+            setUIState(true);
+            const userMessage = text;
+            userInput.value = '';
+            
+            // 2. Display user message
+            displayMessage(userMessage, 'user');
+            
+            // 3. Add loading indicator
+            addLoadingIndicator();
+
+            try {
+                // 4. Get AI response
+                const aiResponseText = await getAiResponse(userMessage);
+
+                // 5. Remove loading and display AI response
+                removeLoadingIndicator();
+                displayMessage(aiResponseText, 'model');
+                
+            } catch (error) {
+                console.error('Error saat mengirim pesan:', error);
+                
+                // 6. Handle error in UI
+                removeLoadingIndicator();
+                errorMessage.textContent = error.message || 'Terjadi kesalahan saat menghubungi layanan AI.';
+                errorMessage.classList.remove('hidden');
+
+                // Display error message as model response
+                displayMessage(`(Maaf, terjadi masalah koneksi: ${error.message || 'Tidak dapat memproses permintaan.'})`, 'model');
+            } finally {
+                // 7. Reset UI
+                setUIState(false);
+            }
+        }
+    </script>
+</body>
+</html>
